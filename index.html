@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2ecdc">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="GRAFIK adalah ruang bercerita untuk ide, catatan, kritik, dan cerita yang belum sempat masuk ke berita. Tulisan terbuka, jujur, dan bermakna.">
+  <meta name="author" content="Komunitas GRAFIK">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="GRAFIK">
+  <meta property="og:title" content="GRAFIK — Ruang Bercerita">
+  <meta property="og:description" content="Satu ruang untuk ide, catatan, kritik, dan cerita yang belum sempat masuk ke berita.">
+  <meta property="og:url" content="https://grafik.example.id/">
+
+  <title>GRAFIK — Ruang Bercerita</title>
+
+  <!-- Preconnect untuk font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#artikel">Lewati ke konten utama</a>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite" aria-label="Memuat halaman">
+    <div class="loading-orb" aria-hidden="true"></div>
+    <p class="loading-text">Membuka ruang cerita...</p>
+  </div>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topbar">
+    <div class="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Jaringan terbuka</span>
+    </div>
+    <span class="topbar-volume">Volume 01 / Edisi 2026</span>
+  </div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav" role="banner">
+    <a class="brand" href="#" aria-label="GRAFIK beranda">GRAFIK.</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#artikel">Artikel</a>
+      <a href="#artikel">Koleksi</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchJump" type="button" aria-label="Lompat ke pencarian">⌕</button>
+      <button class="write-btn" id="openComposer" type="button">+ Tulis cerita</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="kicker">Suara publik / Editorial</span>
+        <h1 id="heroTitle">Kata Lain<br>Untuk <em>Berita.</em></h1>
+        <div class="hero-bottom">
+          <p class="hero-excerpt">Satu ruang untuk ide, catatan, kritik, dan cerita yang belum sempat masuk ke berita. Tidak perlu istimewa. Cukup jujur dan bermakna.</p>
+          <div class="issue">
+            <time datetime="2026-11-21">21 Nov 2026</time><br>
+            Jakarta, ID
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustrasi grafis: lingkaran kuning dan persegi merah bertumpuk pada latar biru, dengan label Ruang Cerita">
+        <div class="art-label">Ruang<br>Cerita</div>
+        <div class="art-sticker">Tulis • baca<br>diskusi • ulang</div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span><b>●</b> Tulisan terbuka untuk semua</span>
+        <span><b>●</b> Baca dari sudut baru</span>
+        <span><b>●</b> Simpan ide yang bermakna</span>
+        <span><b>●</b> Kirim cerita anda</span>
+        <span><b>●</b> Tulisan terbuka untuk semua</span>
+        <span><b>●</b> Baca dari sudut baru</span>
+        <span><b>●</b> Simpan ide yang bermakna</span>
+        <span><b>●</b> Kirim cerita anda</span>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <section class="feed" id="artikel" aria-labelledby="feedTitle">
+      <aside class="sidebar" aria-label="Filter kanal">
+        <div class="side-title">Pilih kanal / <span id="postCount">0</span></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter tulisan berdasarkan kanal">
+          <button class="filter is-active" type="button" data-category="Semua" aria-pressed="true">Semua tulisan</button>
+          <button class="filter" type="button" data-category="Budaya" aria-pressed="false">Budaya</button>
+          <button class="filter" type="button" data-category="Sosial" aria-pressed="false">Sosial</button>
+          <button class="filter" type="button" data-category="Teknologi" aria-pressed="false">Teknologi</button>
+          <button class="filter" type="button" data-category="Catatan" aria-pressed="false">Catatan pribadi</button>
+        </div>
+      </aside>
+
+      <div class="feed-main">
+        <div class="feed-head">
+          <h2 id="feedTitle">Tulisan terbaru</h2>
+          <div class="search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <label for="searchInput" class="visually-hidden">Cari artikel</label>
+            <input id="searchInput" type="search" placeholder="Cari teks..." autocomplete="off">
+          </div>
+        </div>
+        <div class="posts" id="posts" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="tentang" role="contentinfo">
+    <span>GRAFIK. © 2026</span>
+    <span>Dipublikasikan oleh komunitas pembaca</span>
+  </footer>
+
+  <!-- ===================== COMPOSER MODAL ===================== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="composerTitle" aria-hidden="true">
+    <div class="composer" role="document">
+      <div class="composer-head">
+        <h2 id="composerTitle">Tulis cerita baru</h2>
+        <button class="close-btn" id="closeComposer" type="button" aria-label="Tutup formulir">×</button>
+      </div>
+      <form id="postForm" novalidate>
+        <div class="field">
+          <label for="author">Nama penulis</label>
+          <input id="author" name="author" maxlength="40" required placeholder="Nama anda" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="category">Kanal</label>
+          <select id="category" name="category" required>
+            <option value="Budaya">Budaya</option>
+            <option value="Sosial">Sosial</option>
+            <option value="Teknologi">Teknologi</option>
+            <option value="Catatan">Catatan</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="title">Judul</label>
+          <input id="title" name="title" maxlength="90" required placeholder="Tulis judul yang kuat">
+        </div>
+        <div class="field full">
+          <label for="content">Cerita</label>
+          <textarea id="content" name="content" maxlength="10000" required placeholder="Mulai menulis..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="media">Foto atau video (opsional)</label>
+          <input id="media" name="media" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm">
+          <p class="upload-hint">Foto maksimal 5 MB. Video maksimal 50 MB. Format: JPEG, PNG, GIF, WebP, MP4, atau WebM.</p>
+        </div>
+        <p id="formMessage" class="form-message field full" role="alert" hidden></p>
+        <button class="publish" type="submit">Publikasikan sekarang →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
